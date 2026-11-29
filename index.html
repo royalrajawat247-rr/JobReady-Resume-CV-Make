@@ -8,12 +8,93 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="JobReady">
-<meta name="description" content="100% Offline-First Resume & CV Maker with HD PDF Export, Pro Templates, Local Vault & Instant Backup">
-<title>JobReady: Resume & CV Maker</title>
+<meta name="description" content="Create ATS-friendly HD resumes &amp; CVs free offline with zero watermark or login. Includes Pro templates, Cover Letter Maker &amp; ATS Score Checker.">
+<meta name="keywords" content="free ats resume maker online, cv maker for freshers india free pdf, cover letter generator free, ats score checker free, resume builder without watermark or login">
+<link rel="canonical" href="https://jobready-resume-cv-maker.web.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="JobReady by RR Tech Labs" />
+<meta property="og:title" content="JobReady - Free ATS-Friendly Resume &amp; CV Maker Online (No Watermark, Offline)" />
+<meta property="og:description" content="Create ATS-friendly HD resumes &amp; CVs free offline with zero watermark or login. Includes Pro templates, Cover Letter Maker &amp; ATS Score Checker." />
+<meta property="og:url" content="https://jobready-resume-cv-maker.web.app/" />
+<meta property="og:image" content="https://jobready-resume-cv-maker.web.app/icons/icon-512x512.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="JobReady - Free ATS-Friendly Resume &amp; CV Maker Online (No Watermark, Offline)" />
+<meta name="twitter:description" content="Create ATS-friendly HD resumes &amp; CVs free offline with zero watermark or login. Includes Pro templates, Cover Letter Maker &amp; ATS Score Checker." />
+<meta name="twitter:image" content="https://jobready-resume-cv-maker.web.app/icons/icon-512x512.png" />
+<title>JobReady - Free ATS-Friendly Resume &amp; CV Maker Online (No Watermark, Offline)</title>
 <link rel="manifest" href="/manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512x512.png" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "JobReady - Free ATS-Friendly Resume & CV Maker",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS, Web",
+      "url": "https://jobready-resume-cv-maker.web.app/",
+      "description": "Free offline-first ATS-friendly resume and CV maker without watermark or login. Includes 16 templates, Cover Letter Maker, ATS Score Checker, and HD PDF export.",
+      "author": {
+        "@type": "Organization",
+        "name": "RR Tech Labs"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to make an ATS-friendly Resume/CV for free on mobile without watermark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open JobReady on your phone, tap Create New Resume or pick a 1-Click Job Role preset, enter your details, select any free or Pro template, and tap PDF Download to save a crisp A4 PDF with zero watermark and zero login."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does JobReady's ATS Score Checker help freshers get shortlisted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JobReady's Live ATS Score Checker analyzes your resume sections, skills, and job description keywords out of 100%, highlights missing keywords, and gives actionable tips so freshers pass automated recruiter filters faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is JobReady 100% offline and safe for personal details and phone numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. JobReady is 100% offline-first with zero server uploads and zero cloud tracking. Your resumes, phone numbers, email, photos, and signatures stay strictly inside your device's local storage, protected optionally by a 4-digit PIN lock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How to create a matching Cover Letter and download high-resolution PDF in 2 minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Career Hub, select Cover Letter, choose your saved or active resume, enter the target company name, and tap Download Cover Letter PDF to export a matching, recruiter-ready PDF in seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reorder resume sections, use Hindi or English, and share my CV on WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can reorder sections like Education, Experience, and Skills using drag-and-drop or up/down arrows in the editor, switch between English and Hindi anytime, and share resumes directly via WhatsApp or compact offline QR codes."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="/samples.js"></script>
 <style>
 :root{
@@ -369,6 +450,38 @@ nav button.on{color:var(--a1);font-weight:700}
 .fit .sheet{position:absolute;left:0;top:0;transform-origin:0 0}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;font-weight:600;z-index:60;display:none;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .toast.on{display:block}
+/* Section Reorder (Drag & Drop + Up/Down Arrows) */
+.sec-reorder-hint{font-size:11px;font-weight:600;color:var(--muted);margin:2px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec-blk{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:9px;transition:transform .14s ease,border-color .14s ease,opacity .14s ease}
+.sec-blk.dragging{opacity:.55;border-style:dashed;border-color:var(--a1)}
+.sec-blk.drag-over{border-color:var(--a1);box-shadow:0 0 0 2px var(--accent-soft)}
+.sec-blk-hd{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.sec-drag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;color:var(--muted);cursor:grab;font-size:13px;line-height:1;flex:none;touch-action:none}
+.sec-drag:active{cursor:grabbing;color:var(--a1)}
+.sec-blk-hd label{margin:0;flex:1;min-width:0}
+.sec-mv-btns{display:inline-flex;align-items:center;gap:4px;flex:none}
+.sec-mv-btn{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;padding:0;line-height:1}
+.sec-mv-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.sec-blk .field{margin-bottom:0}
+/* Home Tab Collapsible SEO & FAQ */
+.home-faq-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.home-faq-toggle{width:100%;background:none;border:0;padding:0;color:var(--text);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-faq-toggle-meta{flex:1;min-width:0}
+.home-faq-toggle-meta b{display:block;font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.home-faq-toggle-meta small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.home-faq-chev{width:28px;height:28px;border-radius:8px;background:var(--card2);color:var(--muted);display:grid;place-items:center;flex:none;transition:transform .2s ease,color .2s ease}
+.home-faq-card.open .home-faq-chev{transform:rotate(180deg);color:var(--accent)}
+.home-faq-body{display:none;margin-top:10px}
+.home-faq-card.open .home-faq-body{display:block}
+/* Post-PDF Viral WhatsApp Share Card */
+.viral-card{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(18px);width:calc(100% - 24px);max-width:460px;background:var(--card);border:1.5px solid var(--ok-border);border-radius:16px;padding:12px 14px;box-shadow:0 14px 36px rgba(15,23,42,.24);z-index:55;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.viral-card.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.viral-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.viral-ic{width:34px;height:34px;border-radius:10px;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
+.viral-ic svg{width:18px;height:18px}
+.viral-tx{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--text)}
+.viral-x{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex:none}
+.viral-wa-btn{width:100%;min-height:40px;border:0;border-radius:10px;background:#25d366;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 </style>
 </head>
 <body>
@@ -467,6 +580,58 @@ nav button.on{color:var(--a1);font-weight:700}
       <div class="sec-labs-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
         <span id="secRow3">100% Offline PDF Engine</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Collapsible SEO Content & FAQ Section (Home Tab Only) -->
+  <div class="home-faq-card" id="homeFaqCard">
+    <button type="button" class="home-faq-toggle" id="homeFaqToggle" aria-expanded="false" aria-controls="homeFaqBody">
+      <div class="home-faq-toggle-meta">
+        <b id="homeFaqTitle">Why JobReady &amp; Frequently Asked Questions</b>
+        <small id="homeFaqSub">Free ATS resume tips, offline privacy &amp; PDF export guide</small>
+      </div>
+      <span class="home-faq-chev" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </button>
+    <div class="home-faq-body" id="homeFaqBody">
+      <div class="faq-wrap" id="homeFaqWrap" style="margin-top:0">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span id="hfq1">How to make an ATS-friendly Resume/CV for free on mobile without watermark?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" id="hfa1">Open JobReady on your phone, tap "Create New Resume" or choose a 1-Click Job Role preset, enter your details, pick any clean ATS template, and tap "PDF Download" to save an A4 PDF with zero watermark and zero login.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span id="hfq2">How does JobReady's ATS Score Checker help freshers get shortlisted?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" id="hfa2">JobReady's Live ATS Score Checker scores your resume out of 100%, compares your skills against job descriptions to spot missing keywords, and provides instant tips so freshers clear recruiter screening software easily.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span id="hfq3">Is JobReady 100% offline and safe for personal details and phone numbers?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" id="hfa3">Yes. JobReady works 100% offline with zero server uploads and zero cloud tracking. Your name, phone number, email, photo, and signature never leave your device and can be secured with an optional 4-digit PIN lock.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span id="hfq4">How to create a matching Cover Letter and download high-resolution PDF in 2 minutes?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" id="hfa4">Go to Career Hub, open Cover Letter Maker, load your saved or active CV data, enter the target company name, and tap "Download Cover Letter PDF" to export a matching high-resolution A4 PDF in seconds.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span id="hfq5">Can I reorder resume sections, switch to Hindi, and share my CV on WhatsApp?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" id="hfa5">Yes. Inside the Resume Editor you can reorder sections like Education and Experience using drag-and-drop or up/down arrows, switch between English and Hindi anytime, and share via WhatsApp or offline QR codes.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -883,24 +1048,72 @@ nav button.on{color:var(--a1);font-weight:700}
     <div class="field"><label id="lb_email">ईमेल</label><input id="f_email" type="email"></div>
     <div class="field"><label id="lb_phone">फ़ोन</label><input id="f_phone" type="tel"></div>
     <div class="field"><label id="lb_addr">पता</label><input id="f_addr"></div>
-    <div class="field">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <label id="lb_sum" style="margin:0">परिचय</label>
-        <button type="button" class="btn soft sm" id="sumMagicBtn" style="padding:3px 8px;font-size:11px">✨ Smart Rewrite</button>
-      </div>
-      <textarea id="f_sum"></textarea>
+    <div class="sec-reorder-hint">
+      <span id="secReorderLbl">↕ Drag or use ↑↓ to reorder resume sections</span>
+      <button type="button" class="btn ghost sm" id="secResetOrderBtn" style="min-height:28px;padding:3px 8px;font-size:11px">Reset</button>
     </div>
-    <div class="field">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <label id="lb_skills" style="margin:0">कौशल (कॉमा से अलग)</label>
-        <button type="button" class="btn soft sm" id="skillsAutoBtn" style="padding:3px 8px;font-size:11px">✨ Auto-Suggest Skills</button>
+    <div id="formSections">
+      <div class="sec-blk" data-sec="sum" draggable="true">
+        <div class="sec-blk-hd">
+          <span class="sec-drag" title="Drag section" aria-label="Drag Summary">⋮⋮</span>
+          <label id="lb_sum" for="f_sum">परिचय</label>
+          <button type="button" class="btn soft sm" id="sumMagicBtn" style="padding:3px 8px;font-size:11px;min-height:26px">✨ Smart Rewrite</button>
+          <div class="sec-mv-btns">
+            <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Summary Up" title="Move Up">↑</button>
+            <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Summary Down" title="Move Down">↓</button>
+          </div>
+        </div>
+        <div class="field"><textarea id="f_sum"></textarea></div>
       </div>
-      <input id="f_skills">
-      <div id="skillSuggWrap" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"></div>
+      <div class="sec-blk" data-sec="skills" draggable="true">
+        <div class="sec-blk-hd">
+          <span class="sec-drag" title="Drag section" aria-label="Drag Skills">⋮⋮</span>
+          <label id="lb_skills" for="f_skills">कौशल (कॉमा से अलग)</label>
+          <button type="button" class="btn soft sm" id="skillsAutoBtn" style="padding:3px 8px;font-size:11px;min-height:26px">✨ Auto-Suggest Skills</button>
+          <div class="sec-mv-btns">
+            <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Skills Up" title="Move Up">↑</button>
+            <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Skills Down" title="Move Down">↓</button>
+          </div>
+        </div>
+        <div class="field">
+          <input id="f_skills">
+          <div id="skillSuggWrap" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"></div>
+        </div>
+      </div>
+      <div class="sec-blk" data-sec="exp" draggable="true">
+        <div class="sec-blk-hd">
+          <span class="sec-drag" title="Drag section" aria-label="Drag Experience">⋮⋮</span>
+          <label id="lb_exp" for="f_exp">अनुभव (हर लाइन में एक)</label>
+          <div class="sec-mv-btns">
+            <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Experience Up" title="Move Up">↑</button>
+            <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Experience Down" title="Move Down">↓</button>
+          </div>
+        </div>
+        <div class="field"><textarea id="f_exp"></textarea></div>
+      </div>
+      <div class="sec-blk" data-sec="edu" draggable="true">
+        <div class="sec-blk-hd">
+          <span class="sec-drag" title="Drag section" aria-label="Drag Education">⋮⋮</span>
+          <label id="lb_edu" for="f_edu">शिक्षा (हर लाइन में एक)</label>
+          <div class="sec-mv-btns">
+            <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Education Up" title="Move Up">↑</button>
+            <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Education Down" title="Move Down">↓</button>
+          </div>
+        </div>
+        <div class="field"><textarea id="f_edu"></textarea></div>
+      </div>
+      <div class="sec-blk" data-sec="lang" draggable="true">
+        <div class="sec-blk-hd">
+          <span class="sec-drag" title="Drag section" aria-label="Drag Languages">⋮⋮</span>
+          <label id="lb_lang" for="f_lang">भाषाएं</label>
+          <div class="sec-mv-btns">
+            <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Languages Up" title="Move Up">↑</button>
+            <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Languages Down" title="Move Down">↓</button>
+          </div>
+        </div>
+        <div class="field"><input id="f_lang"></div>
+      </div>
     </div>
-    <div class="field"><label id="lb_exp">अनुभव (हर लाइन में एक)</label><textarea id="f_exp"></textarea></div>
-    <div class="field"><label id="lb_edu">शिक्षा (हर लाइन में एक)</label><textarea id="f_edu"></textarea></div>
-    <div class="field"><label id="lb_lang">भाषाएं</label><input id="f_lang"></div>
     <div class="field"><label id="lb_photo">फोटो (वैकल्पिक)</label><input id="f_photo" type="file" accept="image/*"></div>
     <div class="field"><label id="lb_sign">सिग्नेचर (वैकल्पिक)</label><input id="f_sign" type="file" accept="image/*"></div>
   </div>
@@ -1055,6 +1268,19 @@ nav button.on{color:var(--a1);font-weight:700}
   </button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="viral-card" id="viralShareCard" role="region" aria-label="Share JobReady">
+  <div class="viral-top">
+    <div class="viral-ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <div class="viral-tx" id="viralShareText">Resume Ready! Help a friend save ₹100 at cyber cafes — Share JobReady on WhatsApp</div>
+    <button type="button" class="viral-x" id="viralCloseBtn" aria-label="Close">✕</button>
+  </div>
+  <button type="button" class="viral-wa-btn" id="viralWaBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.65-.08.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+    <span id="viralWaBtnTx">Share JobReady on WhatsApp</span>
+  </button>
+</div>
 
 <script>
 const APP_URL = "https://jobready-resume-cv-maker.web.app/";
@@ -1251,7 +1477,25 @@ const I18N = {
     pinEnabledToast: "4-digit PIN lock enabled",
     pinDisabledToast: "PIN lock disabled",
     pinChangedToast: "4-digit PIN updated",
-    pinCancel: "Cancel"
+    pinCancel: "Cancel",
+    secReorderLbl: "↕ Drag or use ↑↓ to reorder resume sections",
+    secResetOrderBtn: "Reset",
+    secOrderResetToast: "Section order reset to default",
+    skillsAutoBtn: "✨ Auto-Suggest Skills",
+    homeFaqTitle: "Why JobReady & Frequently Asked Questions",
+    homeFaqSub: "Free ATS resume tips, offline privacy & PDF export guide",
+    hfq1: "How to make an ATS-friendly Resume/CV for free on mobile without watermark?",
+    hfa1: "Open JobReady on your phone, tap \"Create New Resume\" or choose a 1-Click Job Role preset, enter your details, pick any clean ATS template, and tap \"PDF Download\" to save an A4 PDF with zero watermark and zero login.",
+    hfq2: "How does JobReady's ATS Score Checker help freshers get shortlisted?",
+    hfa2: "JobReady's Live ATS Score Checker scores your resume out of 100%, compares your skills against job descriptions to spot missing keywords, and provides instant tips so freshers clear recruiter screening software easily.",
+    hfq3: "Is JobReady 100% offline and safe for personal details and phone numbers?",
+    hfa3: "Yes. JobReady works 100% offline with zero server uploads and zero cloud tracking. Your name, phone number, email, photo, and signature never leave your device and can be secured with an optional 4-digit PIN lock.",
+    hfq4: "How to create a matching Cover Letter and download high-resolution PDF in 2 minutes?",
+    hfa4: "Go to Career Hub, open Cover Letter Maker, load your saved or active CV data, enter the target company name, and tap \"Download Cover Letter PDF\" to export a matching high-resolution A4 PDF in seconds.",
+    hfq5: "Can I reorder resume sections, switch to Hindi, and share my CV on WhatsApp?",
+    hfa5: "Yes. Inside the Resume Editor you can reorder sections like Education and Experience using drag-and-drop or up/down arrows, switch between English and Hindi anytime, and share via WhatsApp or offline QR codes.",
+    viralShareText: "Resume Ready! Help a friend save ₹100 at cyber cafes — Share JobReady on WhatsApp",
+    viralWaBtnTx: "Share JobReady on WhatsApp"
   },
   hi: {
     hdrSub: "Resume & CV Maker • ऑफ़लाइन",
@@ -1410,7 +1654,25 @@ const I18N = {
     pinEnabledToast: "4-अंकों का PIN लॉक चालू हो गया",
     pinDisabledToast: "PIN लॉक बंद हो गया",
     pinChangedToast: "4-अंकों का PIN अपडेट हो गया",
-    pinCancel: "रद्द करें"
+    pinCancel: "रद्द करें",
+    secReorderLbl: "↕ सेक्शन ऊपर/नीचे करने के लिए ड्रैग करें या ↑↓ दबाएं",
+    secResetOrderBtn: "रीसेट",
+    secOrderResetToast: "सेक्शन क्रम डिफ़ॉल्ट पर रीसेट हुआ",
+    skillsAutoBtn: "✨ कौशल सुझाव",
+    homeFaqTitle: "JobReady क्यों चुनें और अक्सर पूछे जाने वाले प्रश्न",
+    homeFaqSub: "मुफ़्त ATS रिज़्यूमे टिप्स, ऑफ़लाइन सुरक्षा और PDF गाइड",
+    hfq1: "मोबाइल पर बिना वॉटरमार्क के मुफ़्त ATS-Friendly रिज़्यूमे/CV कैसे बनाएं?",
+    hfa1: "अपने फ़ोन पर JobReady खोलें, 'नया रिज्यूमे बनाएं' या 1-क्लिक जॉब रोल चुनें, अपनी जानकारी भरें, कोई भी ATS टेम्प्लेट चुनें और 'PDF डाउनलोड' दबाकर बिना वॉटरमार्क और लॉगिन के A4 PDF सेव करें।",
+    hfq2: "JobReady का ATS स्कोर चेकर फ्रेशर्स को शॉर्टलिस्ट होने में कैसे मदद करता है?",
+    hfa2: "JobReady का लाइव ATS स्कोर चेकर आपके रिज़्यूमे को 100% में से स्कोर देता है, जॉब डिस्क्रिप्शन से कीवर्ड मिलाता है और तुरंत सुधार के सुझाव देता है।",
+    hfq3: "क्या JobReady 100% ऑफ़लाइन है और निजी जानकारी व फ़ोन नंबर के लिए सुरक्षित है?",
+    hfa3: "हाँ। JobReady 100% ऑफ़लाइन काम करता है—कोई सर्वर अपलोड या क्लाउड ट्रैकिंग नहीं होती। आपका डेटा और फ़ोटो केवल आपके फ़ोन में रहते हैं और आप 4-अंकों का PIN लॉक भी लगा सकते हैं।",
+    hfq4: "2 मिनट में मैचिंग कवर लेटर और हाई-रेज़ोल्यूशन PDF कैसे बनाएं?",
+    hfa4: "करियर हब में 'कवर लेटर' खोलें, अपना सेव या सक्रिय CV चुनें, कंपनी का नाम डालें और 'कवर लेटर PDF डाउनलोड करें' पर टैप करें।",
+    hfq5: "क्या मैं रिज़्यूमे सेक्शन का क्रम बदल सकता हूं, हिंदी चुन सकता हूं और WhatsApp पर शेयर कर सकता हूं?",
+    hfa5: "हाँ। रिज़्यूमे एडिटर में आप ड्रैग-एंड-ड्रॉप या ↑↓ बटन से शिक्षा और अनुभव का क्रम बदल सकते हैं, कभी भी हिंदी/अंग्रेज़ी चुन सकते हैं और WhatsApp या QR कोड से शेयर कर सकते हैं।",
+    viralShareText: "रिज़्यूमे तैयार है! साइबर कैफ़े के ₹100 बचाने में दोस्त की मदद करें — JobReady को WhatsApp पर शेयर करें",
+    viralWaBtnTx: "WhatsApp पर JobReady शेयर करें"
   }
 };
 const T = () => I18N[curLang] || I18N.en;
@@ -1444,8 +1706,54 @@ if(!initTplObj || !isTplUnlocked(initTplObj)){ curTpl = "classic"; LS.set("jr_tp
 /* ===== CV sheet renderer ===== */
 let photo = "", sign = "";
 const FIELDS = ["name","title","email","phone","addr","sum","skills","exp","edu","lang","jd"];
-function readCv(){ const o={}; ["name","title","email","phone","addr","sum","skills","exp","edu","lang"].forEach(k=>o[k]=$("#f_"+k).value.trim()); o.photo=photo; o.sign=sign; return o; }
-function fillCv(o){ o=o||{}; ["name","title","email","phone","addr","sum","skills","exp","edu","lang"].forEach(k=>$("#f_"+k).value=o[k]||""); photo=o.photo||""; sign=o.sign||""; renderPreview(); }
+const DEFAULT_SEC_ORDER = ["sum","skills","exp","edu","lang"];
+function normalizeSecOrder(arr){
+  if(!Array.isArray(arr)) return [...DEFAULT_SEC_ORDER];
+  const clean = arr.filter(k => DEFAULT_SEC_ORDER.includes(k));
+  DEFAULT_SEC_ORDER.forEach(k => { if(!clean.includes(k)) clean.push(k); });
+  return clean.slice(0, DEFAULT_SEC_ORDER.length);
+}
+let curSectionOrder = normalizeSecOrder(LS.get("jr_sec_order", DEFAULT_SEC_ORDER));
+let isCustomSectionOrder = !!LS.get("jr_sec_order_custom", false);
+
+function applySectionOrderToDOM(){
+  const wrap = $("#formSections");
+  if(!wrap) return;
+  curSectionOrder.forEach(k => {
+    const blk = wrap.querySelector(`.sec-blk[data-sec="${k}"]`);
+    if(blk) wrap.appendChild(blk);
+  });
+  const blks = [...wrap.querySelectorAll(".sec-blk")];
+  blks.forEach((blk, idx) => {
+    const up = blk.querySelector('[data-mv="up"]');
+    const dn = blk.querySelector('[data-mv="down"]');
+    if(up) up.disabled = idx === 0;
+    if(dn) dn.disabled = idx === blks.length - 1;
+  });
+}
+
+function readCv(){
+  const o={};
+  ["name","title","email","phone","addr","sum","skills","exp","edu","lang"].forEach(k=>o[k]=$("#f_"+k).value.trim());
+  o.photo=photo;
+  o.sign=sign;
+  if(isCustomSectionOrder) o.order=[...curSectionOrder];
+  return o;
+}
+function fillCv(o){
+  o=o||{};
+  ["name","title","email","phone","addr","sum","skills","exp","edu","lang"].forEach(k=>$("#f_"+k).value=o[k]||"");
+  photo=o.photo||"";
+  sign=o.sign||"";
+  if(Array.isArray(o.order) && o.order.length){
+    curSectionOrder = normalizeSecOrder(o.order);
+    isCustomSectionOrder = true;
+    LS.set("jr_sec_order", curSectionOrder);
+    LS.set("jr_sec_order_custom", true);
+  }
+  applySectionOrderToDOM();
+  renderPreview();
+}
 
 function sheetHTML(cv, t, wm){
   const ac = t.ac, F = FONT[t.F];
@@ -1474,29 +1782,43 @@ function sheetHTML(cv, t, wm){
   const lblSkl = curLang==="en" ? "Skills" : "कौशल";
   const lblLng = curLang==="en" ? "Languages" : "भाषाएं";
   const phName = curLang==="en" ? "Your Name" : "आपका नाम";
-  const main = `${sec(lblSum)}<p>${esc(cv.sum)}</p>${sec(lblExp)}${exp}${sec(lblEdu)}${edu}`;
+  const secMap = {
+    sum: `${sec(lblSum)}<p>${esc(cv.sum)}</p>`,
+    skills: `${sec(lblSkl)}${skills}`,
+    exp: `${sec(lblExp)}${exp}`,
+    edu: `${sec(lblEdu)}${edu}`,
+    lang: `${sec(lblLng)}<p>${esc(cv.lang)}</p>`
+  };
+  const bodyOrder = (Array.isArray(cv.order) && cv.order.length) ? normalizeSecOrder(cv.order) : ["skills","sum","exp","edu","lang"];
+  const orderedBody = bodyOrder.map(k => secMap[k]).join("");
+  const main = bodyOrder.filter(k => k==="sum" || k==="exp" || k==="edu").map(k => secMap[k]).join("");
+  const sideSecMap = {
+    skills: `<div class="sh" style="margin-top:14px">${lblSkl}</div>${skills}`,
+    lang: `<div class="sh">${lblLng}</div><p>${esc(cv.lang)}</p>`
+  };
+  const sideOrdered = bodyOrder.filter(k => k==="skills" || k==="lang").map(k => sideSecMap[k]).join("");
   let inner, cls = "";
   if(t.L==="band"){
     const nmSize = t.big ? "34px" : "26px";
     inner = `<div class="hd" style="background:${ac};color:#fff">${ph}<div class="nm" style="font-size:${nmSize};${t.big?'text-transform:uppercase':''}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div></div>
-      <div class="bd">${sec(lblSkl)}${skills}${main}${sec(lblLng)}<p>${esc(cv.lang)}</p>${sg}</div>`;
+      <div class="bd">${orderedBody}${sg}</div>`;
   } else if(t.L==="min"){
-    inner = `<div class="bd"><div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div><div style="height:2px;background:${ac};margin:10px 0 0"></div>${sec(lblSkl)}${skills}${main}${sec(lblLng)}<p>${esc(cv.lang)}</p>${sg}</div>`;
+    inner = `<div class="bd"><div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div><div style="height:2px;background:${ac};margin:10px 0 0"></div>${orderedBody}${sg}</div>`;
   } else if(t.L==="line"){
-    inner = `<div class="bd">${ph}<div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div><div style="height:3px;background:${ac};margin:10px 0 0;width:60%"></div>${sec(lblSkl)}${skills}${main}${sec(lblLng)}<p>${esc(cv.lang)}</p>${sg}</div>`;
+    inner = `<div class="bd">${ph}<div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div><div style="height:3px;background:${ac};margin:10px 0 0;width:60%"></div>${orderedBody}${sg}</div>`;
   } else if(t.L==="dark"){
     cls = "dark";
-    inner = `<div class="bd"><div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div><div style="height:2px;background:${ac};margin:10px 0 0"></div>${sec(lblSkl)}${skills}${main}${sec(lblLng)}<p>${esc(cv.lang)}</p>${sg}</div>`;
+    inner = `<div class="bd"><div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div><div style="height:2px;background:${ac};margin:10px 0 0"></div>${orderedBody}${sg}</div>`;
   } else if(t.L==="center"){
     cls = "center";
     inner = `<div class="hd" style="border-bottom:3px double ${ac}">${ph}<div class="nm" style="color:${ac}">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${contact}</div></div>
-      <div class="bd">${sec(lblSkl)}${skills}${main}${sec(lblLng)}<p>${esc(cv.lang)}</p>${sg}</div>`;
+      <div class="bd">${orderedBody}${sg}</div>`;
   } else {
     cls = "side" + (t.rev ? " rev" : "");
     const sbBg = t.light ? "#f1f5f9" : ac;
     const sbTxt = t.light ? ac : "#fff";
     inner = `<div class="sd" style="background:${sbBg};color:${sbTxt}">${ph}<div class="nm">${esc(cv.name||phName)}</div><div class="tt">${esc(cv.title)}</div><div class="ct">${esc(cv.email)}<br>${esc(cv.phone)}<br>${esc(cv.addr)}</div>
-      <div class="sh" style="margin-top:14px">${lblSkl}</div>${skills}<div class="sh">${lblLng}</div><p>${esc(cv.lang)}</p>${sg}</div>
+      ${sideOrdered}${sg}</div>
       <div class="mn">${main}</div>`;
   }
   return `<div class="sheet ${cls}" style="font-family:${F}">${inner}${wm?'<div class="wm">Made with JobReady</div>':''}</div>`;
@@ -1846,6 +2168,7 @@ $("#bulkExportPdfBtn").onclick = ()=>{
     const t = TPL.find(tp=>tp.id===x.tpl) || TPL[0];
     return `<div style="${idx < list.length-1 ? 'page-break-after:always;' : ''}">${sheetHTML(x.cv, t, false)}</div>`;
   }).join("");
+  triggerViralShareAfterPrint();
   setTimeout(()=>window.print(), 120);
 };
 
@@ -2257,12 +2580,42 @@ document.addEventListener("keydown", e=>{
   }
 });
 
+/* ===== Smart Viral WhatsApp Share Card on PDF Download ===== */
+let viralTimer = null;
+function showViralShareCard(){
+  const card = $("#viralShareCard");
+  if(!card) return;
+  card.classList.add("on");
+  clearTimeout(viralTimer);
+  viralTimer = setTimeout(()=>card.classList.remove("on"), 14000);
+}
+function triggerViralShareAfterPrint(){
+  let shown = false;
+  const onDone = ()=>{
+    if(shown) return;
+    shown = true;
+    window.removeEventListener("afterprint", onDone);
+    setTimeout(showViralShareCard, 350);
+  };
+  window.addEventListener("afterprint", onDone, {once:true});
+  setTimeout(onDone, 1200);
+}
+const viralClose = $("#viralCloseBtn");
+if(viralClose) viralClose.onclick = ()=>{ $("#viralShareCard").classList.remove("on"); clearTimeout(viralTimer); };
+const viralWa = $("#viralWaBtn");
+if(viralWa) viralWa.onclick = ()=>{
+  window.open(waLink(SHARE_TXT), "_blank");
+  toast(T().waSharedToast);
+  $("#viralShareCard").classList.remove("on");
+};
+
 /* ===== PDF: सिर्फ़ CV प्रिंट + PDF quality setting ===== */
 $("#pdf").onclick = ()=>{
   const t = TPL.find(x=>x.id===curTpl) || TPL[0];
   $("#printArea").setAttribute("data-pdf-quality", pdfQuality);
   $("#printArea").innerHTML = sheetHTML(readCv(), t, false);
   toast(T().pdfPrintToast);
+  triggerViralShareAfterPrint();
   setTimeout(()=>window.print(), 250);
 };
 
@@ -2558,6 +2911,9 @@ function applyLang(){
   setTxt("#tAtsT", tx.tAtsT); setTxt("#tAtsD", tx.tAtsD);
   setTxt("#secLabsTitle", tx.secLabsTitle);
   setTxt("#secRow1", tx.secRow1); setTxt("#secRow2", tx.secRow2); setTxt("#secRow3", tx.secRow3);
+  setTxt("#homeFaqTitle", tx.homeFaqTitle); setTxt("#homeFaqSub", tx.homeFaqSub);
+  [1,2,3,4,5].forEach(n=>{ setTxt("#hfq"+n, tx["hfq"+n]); setTxt("#hfa"+n, tx["hfa"+n]); });
+  setTxt("#viralShareText", tx.viralShareText); setTxt("#viralWaBtnTx", tx.viralWaBtnTx);
 
   setTxt("#tplHeadT", tx.tplHeadT); setTxt("#tplHeadD", tx.tplHeadD);
   setTxt("#filesHeadT", tx.filesHeadT);
@@ -2582,7 +2938,9 @@ function applyLang(){
 
   setTxt("#fmBack", tx.fmBack); setTxt("#fmTitle", tx.fmTitle);
   setTxt("#rolePresetsLbl", tx.rolePresetsLbl);
+  setTxt("#secReorderLbl", tx.secReorderLbl); setTxt("#secResetOrderBtn", tx.secResetOrderBtn);
   setTxt("#sumMagicBtn", tx.sumMagicBtn);
+  setTxt("#skillsAutoBtn", tx.skillsAutoBtn);
   setTxt("#waCv", tx.waCvBtn);
   ["name","title","email","phone","addr","sum","skills","exp","edu","lang","photo","sign","jd"].forEach(k=>setTxt("#lb_"+k, tx["lb_"+k]));
   setTxt("#kwBtn", tx.kwBtn); setTxt("#save", tx.saveBtn); setTxt("#pdf", tx.pdfBtn); setTxt("#qrCv", tx.qrBtn); setTxt("#shCv", tx.shBtn);
@@ -3069,6 +3427,106 @@ $("#waCv").onclick = async () => {
     window.open(waUrl, "_blank");
   }
 };
+
+/* ===== Form Section Reorder (Drag & Drop + Up/Down Arrows) ===== */
+(()=>{
+  const wrap = $("#formSections");
+  if(!wrap) return;
+  function commitOrderFromDOM(){
+    curSectionOrder = normalizeSecOrder([...wrap.querySelectorAll(".sec-blk")].map(el=>el.dataset.sec));
+    isCustomSectionOrder = true;
+    LS.set("jr_sec_order", curSectionOrder);
+    LS.set("jr_sec_order_custom", true);
+    applySectionOrderToDOM();
+    renderPreview();
+  }
+  wrap.addEventListener("click", e=>{
+    const mvBtn = e.target.closest("[data-mv]");
+    if(!mvBtn) return;
+    const blk = mvBtn.closest(".sec-blk");
+    if(!blk) return;
+    const dir = mvBtn.dataset.mv;
+    const idx = curSectionOrder.indexOf(blk.dataset.sec);
+    if(idx < 0) return;
+    const swapIdx = dir === "up" ? idx - 1 : idx + 1;
+    if(swapIdx < 0 || swapIdx >= curSectionOrder.length) return;
+    [curSectionOrder[idx], curSectionOrder[swapIdx]] = [curSectionOrder[swapIdx], curSectionOrder[idx]];
+    isCustomSectionOrder = true;
+    LS.set("jr_sec_order", curSectionOrder);
+    LS.set("jr_sec_order_custom", true);
+    applySectionOrderToDOM();
+    renderPreview();
+  });
+  let dragSrc = null;
+  wrap.addEventListener("dragstart", e=>{
+    const blk = e.target.closest(".sec-blk");
+    if(!blk) return;
+    dragSrc = blk;
+    blk.classList.add("dragging");
+    if(e.dataTransfer){
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", blk.dataset.sec);
+    }
+  });
+  wrap.addEventListener("dragover", e=>{
+    if(!dragSrc) return;
+    e.preventDefault();
+    const target = e.target.closest(".sec-blk");
+    wrap.querySelectorAll(".sec-blk.drag-over").forEach(el=>el.classList.remove("drag-over"));
+    if(target && target !== dragSrc) target.classList.add("drag-over");
+  });
+  wrap.addEventListener("dragleave", e=>{
+    const target = e.target.closest(".sec-blk");
+    if(target) target.classList.remove("drag-over");
+  });
+  wrap.addEventListener("drop", e=>{
+    e.preventDefault();
+    const target = e.target.closest(".sec-blk");
+    wrap.querySelectorAll(".sec-blk.drag-over").forEach(el=>el.classList.remove("drag-over"));
+    if(!dragSrc || !target || dragSrc === target) return;
+    const blks = [...wrap.querySelectorAll(".sec-blk")];
+    const fromIdx = blks.indexOf(dragSrc);
+    const toIdx = blks.indexOf(target);
+    if(fromIdx < toIdx) wrap.insertBefore(dragSrc, target.nextSibling);
+    else wrap.insertBefore(dragSrc, target);
+    commitOrderFromDOM();
+    haptic(15);
+  });
+  wrap.addEventListener("dragend", ()=>{
+    wrap.querySelectorAll(".sec-blk").forEach(el=>el.classList.remove("dragging","drag-over"));
+    dragSrc = null;
+  });
+  const resetBtn = $("#secResetOrderBtn");
+  if(resetBtn) resetBtn.onclick = ()=>{
+    curSectionOrder = [...DEFAULT_SEC_ORDER];
+    isCustomSectionOrder = false;
+    LS.set("jr_sec_order", curSectionOrder);
+    LS.set("jr_sec_order_custom", false);
+    applySectionOrderToDOM();
+    renderPreview();
+    toast(T().secOrderResetToast);
+  };
+})();
+
+/* ===== Home Tab Collapsible FAQ Accordion ===== */
+const homeFaqToggle = $("#homeFaqToggle");
+if(homeFaqToggle){
+  homeFaqToggle.onclick = ()=>{
+    const card = $("#homeFaqCard");
+    if(!card) return;
+    const isOpen = card.classList.toggle("open");
+    homeFaqToggle.setAttribute("aria-expanded", String(isOpen));
+  };
+}
+const homeFaqWrap = $("#homeFaqWrap");
+if(homeFaqWrap){
+  homeFaqWrap.addEventListener("click", e=>{
+    const btn = e.target.closest(".faq-q"); if(!btn) return;
+    const item = btn.closest(".faq-item");
+    const isOpen = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+}
 
 /* ===== init ===== */
 applyTheme(LS.get("jr_dark", false));

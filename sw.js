@@ -1,7 +1,9 @@
-const CACHE = "jr-v4";
+const CACHE = "jr-v5";
 const FILES = [
   "/",
   "/index.html",
+  "/samples.js",
+  "/jobready-utils.js",
   "/manifest.json",
   "/icons/icon-192x192.png",
   "/icons/icon-512x512.png",

@@ -862,6 +862,12 @@ nav button.on{color:var(--a1);font-weight:700}
 .floating-print-btn:hover{background:var(--a1);transform:scale(1.04)}
 .floating-print-btn:active{transform:scale(.96)}
 .floating-print-btn svg{width:14px;height:14px;min-width:14px;min-height:14px;flex:none}
+/* ATS Section Tooltips */
+.ats-tip-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--a1);border:1px solid var(--line);font-size:10.5px;font-weight:700;cursor:help;margin-left:5px;position:relative}
+.ats-tip-badge:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:500;line-height:1.35;white-space:nowrap;z-index:70;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none}
+@media(max-width:540px){
+.ats-tip-badge:hover::after{white-space:normal;width:220px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -1553,6 +1559,7 @@ nav button.on{color:var(--a1);font-weight:700}
         <div class="sec-blk-hd">
           <span class="sec-drag" title="Drag section" aria-label="Drag Summary">⋮⋮</span>
           <label id="lb_sum" for="f_sum">परिचय</label>
+          <span class="ats-tip-badge" id="tipSum" data-tip="Keep under 350 chars with 2-4 key metrics or career highlights for recruiter scanning.">?</span>
           <button type="button" class="btn soft sm" id="sumMagicBtn" style="padding:3px 8px;font-size:11px;min-height:26px">✨ Smart Rewrite</button>
           <div class="sec-mv-btns">
             <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Summary Up" title="Move Up">↑</button>
@@ -1571,6 +1578,7 @@ nav button.on{color:var(--a1);font-weight:700}
         <div class="sec-blk-hd">
           <span class="sec-drag" title="Drag section" aria-label="Drag Skills">⋮⋮</span>
           <label id="lb_skills" for="f_skills">कौशल (कॉमा से अलग)</label>
+          <span class="ats-tip-badge" id="tipSkills" data-tip="Use comma-separated industry keywords matching the target job description.">?</span>
           <button type="button" class="btn soft sm" id="skillsAutoBtn" style="padding:3px 8px;font-size:11px;min-height:26px">✨ Auto-Suggest Skills</button>
           <div class="sec-mv-btns">
             <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Skills Up" title="Move Up">↑</button>
@@ -1592,6 +1600,7 @@ nav button.on{color:var(--a1);font-weight:700}
         <div class="sec-blk-hd">
           <span class="sec-drag" title="Drag section" aria-label="Drag Experience">⋮⋮</span>
           <label id="lb_exp" for="f_exp">अनुभव (हर लाइन में एक)</label>
+          <span class="ats-tip-badge" id="tipExp" data-tip="Start each bullet with an action verb and quantify achievements (e.g. 30% latency drop).">?</span>
           <div class="sec-mv-btns">
             <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Experience Up" title="Move Up">↑</button>
             <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Experience Down" title="Move Down">↓</button>
@@ -1609,6 +1618,7 @@ nav button.on{color:var(--a1);font-weight:700}
         <div class="sec-blk-hd">
           <span class="sec-drag" title="Drag section" aria-label="Drag Education">⋮⋮</span>
           <label id="lb_edu" for="f_edu">शिक्षा (हर लाइन में एक)</label>
+          <span class="ats-tip-badge" id="tipEdu" data-tip="Include your degree, institution, and graduation year clearly.">?</span>
           <div class="sec-mv-btns">
             <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Education Up" title="Move Up">↑</button>
             <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Education Down" title="Move Down">↓</button>
@@ -1620,6 +1630,7 @@ nav button.on{color:var(--a1);font-weight:700}
         <div class="sec-blk-hd">
           <span class="sec-drag" title="Drag section" aria-label="Drag Languages">⋮⋮</span>
           <label id="lb_lang" for="f_lang">भाषाएं</label>
+          <span class="ats-tip-badge" id="tipLang" data-tip="List languages you are comfortable speaking and writing professionally.">?</span>
           <div class="sec-mv-btns">
             <button type="button" class="sec-mv-btn" data-mv="up" aria-label="Move Languages Up" title="Move Up">↑</button>
             <button type="button" class="sec-mv-btn" data-mv="down" aria-label="Move Languages Down" title="Move Down">↓</button>
@@ -2072,6 +2083,11 @@ const I18N = {
     stPrivD: "Zero server uploads. Zero cloud tracking. Your resumes, photos, and signatures stay 100% private in your device storage.",
     stSupT: "RR Tech Labs • 24/7 Customer Support",
     stSupD: "Need help with templates, PDF exports, or backups? Reach out anytime.",
+    atsTipSum: "Keep under 350 chars with 2-4 key metrics or career highlights for recruiter scanning.",
+    atsTipSkills: "Use comma-separated industry keywords matching the target job description.",
+    atsTipExp: "Start each bullet with an action verb and quantify achievements (e.g. 30% latency drop).",
+    atsTipEdu: "Include your degree, institution, and graduation year clearly.",
+    atsTipLang: "List languages you are comfortable speaking and writing professionally.",
     emailSupportBtn: "Email Support (24/7)", copySupportEmailBtn: "Copy Email",
     faqHeader: "Quick Help & FAQs",
     fq1: "How does 100% offline resume creation work?",
@@ -2320,6 +2336,11 @@ const I18N = {
     stPrivD: "कोई सर्वर अपलोड नहीं। कोई क्लाउड ट्रैकिंग नहीं। आपके रिज़्यूमे, फोटो और सिग्नेचर 100% आपके फ़ोन में सुरक्षित रहते हैं।",
     stSupT: "RR Tech Labs • 24/7 ग्राहक सहायता",
     stSupD: "टेम्प्लेट, PDF एक्सपोर्ट या बैकअप में मदद चाहिए? कभी भी संपर्क करें।",
+    atsTipSum: "रिक्रूटर स्कैनिंग के लिए मुख्य हाइलाइट्स के साथ 350 अक्षरों से कम रखें।",
+    atsTipSkills: "जॉब विवरण से मेल खाते हुए कॉमा से अलग किए गए उद्योग कीवर्ड उपयोग करें।",
+    atsTipExp: "हर बुलेट को एक्शन वर्ब से शुरू करें और उपलब्धियों के आंकड़े दें (जैसे 30% तेजी)।",
+    atsTipEdu: "अपनी डिग्री, संस्थान और उत्तीर्ण वर्ष स्पष्ट रूप से दर्ज करें।",
+    atsTipLang: "वे भाषाएं दर्ज करें जिन्हें आप पेशेवर रूप से बोल और लिख सकते हैं।",
     emailSupportBtn: "ईमेल सपोर्ट (24/7)", copySupportEmailBtn: "ईमेल कॉपी करें",
     faqHeader: "त्वरित सहायता और प्रश्न (FAQs)",
     fq1: "100% ऑफ़लाइन रिज़्यूमे बनाना कैसे काम करता है?",

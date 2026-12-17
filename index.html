@@ -856,6 +856,12 @@ nav button.on{color:var(--a1);font-weight:700}
 .skill-chip.on{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok);cursor:default}
 .skill-add-all-btn{border:none;background:var(--a1);color:#fff;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;line-height:1.3;flex:none}
 .skill-add-all-btn:hover{background:var(--a2)}
+/* Floating Quick Print Button on Live Preview */
+.fit{position:relative}
+.floating-print-btn{position:absolute;top:10px;right:10px;z-index:12;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,0.3);transition:transform .14s ease,background .14s ease}
+.floating-print-btn:hover{background:var(--a1);transform:scale(1.04)}
+.floating-print-btn:active{transform:scale(.96)}
+.floating-print-btn svg{width:14px;height:14px;min-width:14px;min-height:14px;flex:none}
 </style>
 </head>
 <body>
@@ -1536,6 +1542,7 @@ nav button.on{color:var(--a1);font-weight:700}
     <div class="field"><label id="lb_title">पद (Job title)</label><input id="f_title"></div>
     <div class="field"><label id="lb_email">ईमेल</label><input id="f_email" type="email"></div>
     <div class="field"><label id="lb_phone">फ़ोन</label><input id="f_phone" type="tel"></div>
+    <div class="field"><label id="lb_dob">जन्म तिथि (DOB)</label><input id="f_dob" type="date"></div>
     <div class="field"><label id="lb_addr">पता</label><input id="f_addr"></div>
     <div class="sec-reorder-hint">
       <span id="secReorderLbl">↕ Drag or use ↑↓ to reorder resume sections</span>
@@ -1648,7 +1655,12 @@ nav button.on{color:var(--a1);font-weight:700}
     <button class="btn dk" id="waCv" style="background:#25d366;color:#fff">WhatsApp</button>
   </div>
   <div class="row"><button class="btn ghost" id="smsCv">SMS</button><button class="btn soft" id="qrCv">QR Code</button><button class="btn ghost" id="shCv">शेयर</button></div>
-  <div class="fit" id="preview"></div>
+  <div class="fit" id="preview">
+    <button type="button" class="floating-print-btn" id="floatingPrintBtn" aria-label="Quick Print">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      <span id="floatingPrintLbl">Quick Print</span>
+    </button>
+  </div>
 </section>
 
 <div id="printArea"></div>
@@ -1975,7 +1987,7 @@ const I18N = {
     adSponsorLbl: "Sponsored · RR Tech Labs",
     // Form
     fmBack: "← Back", fmTitle: "Edit Resume",
-    lb_name: "Full Name", lb_title: "Job Title", lb_email: "Email", lb_phone: "Phone",
+    lb_name: "Full Name", lb_title: "Job Title", lb_email: "Email", lb_phone: "Phone", lb_dob: "Date of Birth",
     lb_addr: "Address", lb_sum: "Professional Summary", lb_skills: "Skills (comma separated)",
     lb_exp: "Experience (one per line)", lb_edu: "Education (one per line)", lb_lang: "Languages",
     lb_photo: "Photo (optional)", lb_sign: "Signature (optional)",
@@ -1998,6 +2010,7 @@ const I18N = {
     syncJdSkillsBtn: "✨ Add Missing Skills",
     noJdProvidedToast: "Paste a Job Description below to analyze missing skills",
     allJdSkillsPresentToast: "All detected job description skills are already in your CV! ✓",
+    quickPrintLbl: "Quick Print",
     sampleLoaded: "Sample data filled",
     linkCopied: "Link copied", shareUnsupported: "Sharing not supported here",
     // QR Code Share & Import
@@ -2222,7 +2235,7 @@ const I18N = {
     adSponsorLbl: "Sponsored · RR Tech Labs",
     // Form
     fmBack: "← वापस", fmTitle: "CV बनाएं",
-    lb_name: "पूरा नाम", lb_title: "पद (Job title)", lb_email: "ईमेल", lb_phone: "फ़ोन",
+    lb_name: "पूरा नाम", lb_title: "पद (Job title)", lb_email: "ईमेल", lb_phone: "फ़ोन", lb_dob: "जन्म तिथि (DOB)",
     lb_addr: "पता", lb_sum: "परिचय", lb_skills: "कौशल (कॉमा से अलग)",
     lb_exp: "अनुभव (हर लाइन में एक)", lb_edu: "शिक्षा (हर लाइन में एक)", lb_lang: "भाषाएं",
     lb_photo: "फोटो (वैकल्पिक)", lb_sign: "सिग्नेचर (वैकल्पिक)",
@@ -2245,6 +2258,7 @@ const I18N = {
     syncJdSkillsBtn: "✨ छूटे कौशल जोड़ें",
     noJdProvidedToast: "छूटे कौशल जांचने के लिए नीचे जॉब विवरण पेस्ट करें",
     allJdSkillsPresentToast: "जॉब विवरण के सभी कौशल आपके CV में पहले से मौजूद हैं! ✓",
+    quickPrintLbl: "त्वरित प्रिंट",
     sampleLoaded: "सैंपल डेटा भरा गया",
     linkCopied: "लिंक कॉपी हो गया", shareUnsupported: "शेयर सपोर्टेड नहीं है",
     // QR Code Share & Import
@@ -2484,7 +2498,7 @@ function syncPhotoPreviewUI(){
   img.src = photo || "";
   if(cropBtn) cropBtn.style.display = (rawPhotoDataUrl || photo) ? "inline-flex" : "none";
 }
-const FIELDS = ["name","title","email","phone","addr","sum","skills","exp","edu","lang","jd"];
+const FIELDS = ["name","title","email","phone","dob","addr","sum","skills","exp","edu","lang","jd"];
 const DEFAULT_SEC_ORDER = ["sum","skills","exp","edu","lang"];
 function normalizeSecOrder(arr){
   if(!Array.isArray(arr)) return [...DEFAULT_SEC_ORDER];
@@ -2513,7 +2527,7 @@ function applySectionOrderToDOM(){
 
 function readCv(){
   const o={};
-  ["name","title","email","phone","addr","sum","skills","exp","edu","lang"].forEach(k=>o[k]=$("#f_"+k).value.trim());
+  ["name","title","email","phone","dob","addr","sum","skills","exp","edu","lang"].forEach(k=>o[k]=$("#f_"+k).value.trim());
   o.photo=photo;
   o.sign=sign;
   if(customTplAccent) o.accent=customTplAccent;
@@ -2522,7 +2536,7 @@ function readCv(){
 }
 function fillCv(o){
   o=o||{};
-  ["name","title","email","phone","addr","sum","skills","exp","edu","lang"].forEach(k=>$("#f_"+k).value=o[k]||"");
+  ["name","title","email","phone","dob","addr","sum","skills","exp","edu","lang"].forEach(k=>$("#f_"+k).value=o[k]||"");
   photo=o.photo||"";
   rawPhotoDataUrl="";
   sign=o.sign||"";
@@ -2568,7 +2582,8 @@ function sheetHTML(cv, t, wm){
   const edu = items(cv.edu);
   const ph = cv.photo ? `<img class="ph" src="${cv.photo}" alt="">` : "";
   const sg = cv.sign ? `<img class="sig" src="${cv.sign}" alt="">` : "";
-  const contact = [cv.email, cv.phone, cv.addr].filter(Boolean).map(esc).join(" | ");
+  const dobText = cv.dob ? (curLang === "en" ? `DOB: ${cv.dob}` : `जन्म तिथि: ${cv.dob}`) : "";
+  const contact = [cv.email, cv.phone, dobText, cv.addr].filter(Boolean).map(esc).join(" | ");
   const lblSum = curLang==="en" ? "Summary" : "परिचय";
   const lblExp = curLang==="en" ? "Experience" : "अनुभव";
   const lblEdu = curLang==="en" ? "Education" : "शिक्षा";
@@ -2616,7 +2631,7 @@ function sheetHTML(cv, t, wm){
     inner = `<div class="sd" style="background:${sbBg};color:${sbTxt}">${ph}
       <div><div class="nm" style="color:${sdNameCol}">${esc(cv.name||phName)}</div><div class="tt" style="opacity:.92">${esc(cv.title)}</div></div>
       <div class="sh" style="margin-top:12px;border-bottom:1px solid currentColor;padding-bottom:3px">${lblCon}</div>
-      <div class="ct">${esc(cv.email)}<br>${esc(cv.phone)}<br>${esc(cv.addr)}</div>
+      <div class="ct">${esc(cv.email)}<br>${esc(cv.phone)}${cv.dob ? `<br>${esc(dobText)}` : ""}<br>${esc(cv.addr)}</div>
       ${sideOrdered}
       ${sg}
       <div class="sd-foot">ATS VERIFIED • A4 STUDIO</div>
@@ -3036,6 +3051,11 @@ $("#f_photo").addEventListener("change", e=>{
 if($("#photoCropBtn")) $("#photoCropBtn").onclick = ()=>{
   const src = rawPhotoDataUrl || photo;
   if(src) openCropper(src);
+};
+const floatingPrintBtn = $("#floatingPrintBtn");
+if(floatingPrintBtn) floatingPrintBtn.onclick = ()=>{
+  const pdfBtn = $("#pdf");
+  if(pdfBtn) pdfBtn.click();
 };
 if($("#photoClearBtn")) $("#photoClearBtn").onclick = ()=>{
   photo = ""; rawPhotoDataUrl = "";

@@ -1,4 +1,4 @@
-const CACHE = "jr-v9-20261217";
+const CACHE = "jr-v10-20261217";
 const FILES = [
   "/",
   "/index.html",

@@ -2,14 +2,25 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const utils = require('./jobready-utils');
 
-test('THEME_SCENES cycles sequentially across all 4 AMOLED and Light 3D modes', () => {
-  assert.equal(utils.THEME_SCENES.length, 4);
+test('THEME_SCENES cycles sequentially across all 3 Pure AMOLED 3D scenes', () => {
+  assert.equal(utils.THEME_SCENES.length, 3);
   assert.equal(utils.nextThemeSceneIndex(0), 1);
   assert.equal(utils.nextThemeSceneIndex(1), 2);
-  assert.equal(utils.nextThemeSceneIndex(2), 3);
-  assert.equal(utils.nextThemeSceneIndex(3), 0);
-  assert.equal(utils.THEME_SCENES[0].amoled, true);
-  assert.equal(utils.THEME_SCENES[3].amoled, false);
+  assert.equal(utils.nextThemeSceneIndex(2), 0);
+  utils.THEME_SCENES.forEach((s) => {
+    assert.equal(s.amoled, true);
+    assert.equal(s.metaTheme, '#000000');
+  });
+});
+
+test('clampGlowIntensity clamps 0..200 and defaults to 160', () => {
+  assert.equal(utils.clampGlowIntensity(undefined), 160);
+  assert.equal(utils.clampGlowIntensity(null), 160);
+  assert.equal(utils.clampGlowIntensity(''), 160);
+  assert.equal(utils.clampGlowIntensity('abc'), 160);
+  assert.equal(utils.clampGlowIntensity(-20), 0);
+  assert.equal(utils.clampGlowIntensity(260), 200);
+  assert.equal(utils.clampGlowIntensity(160.4), 160);
 });
 
 test('computeCropDrawParams scales output coordinates proportionally', () => {
@@ -189,5 +200,100 @@ test('extractJdSkills extracts target JD skills, identifies missing keywords, an
   // Empty JD check
   const emptyRes = utils.extractJdSkills('', 'React, SQL');
   assert.deepEqual(emptyRes, { missing: [], matched: [], totalKeywordsFound: 0 });
+});
+
+test('parseLinkedInText extracts email and phone alongside structured CV sections', () => {
+  const text = [
+    'Ananya Verma | ananya.verma@mail.in | +91 98765 43210',
+    'Frontend Engineer',
+    'Pune, India',
+    'Summary',
+    'React and TypeScript developer with 4 years building fast web apps.',
+    'Skills',
+    'React, TypeScript, CSS, Git',
+    'Experience',
+    'Frontend Engineer – WebCraft (2022–Present)'
+  ].join('\n');
+  const res = utils.parseLinkedInText(text);
+  assert.equal(res.name, 'Ananya Verma');
+  assert.equal(res.email, 'ananya.verma@mail.in');
+  assert.equal(res.phone, '+91 98765 43210');
+  assert.equal(res.title, 'Frontend Engineer');
+  assert.equal(res.addr, 'Pune, India');
+  assert.equal(res.skills, 'React, TypeScript, CSS, Git');
+  assert.match(res.exp, /WebCraft/);
+});
+
+test('stripMediaFromCv removes photo, sign, and any embedded base64 data URIs', () => {
+  const clean = utils.stripMediaFromCv({
+    name: 'Test User',
+    photo: 'data:image/jpeg;base64,/9j/4AAQSkZJRg==',
+    sign: 'data:image/png;base64,iVBORw0KGgo=',
+    rawPhoto: 'data:image/jpeg;base64,AAAA',
+    customBlob: 'data:image/webp;base64,BBBB',
+    skills: 'React, SQL'
+  });
+  assert.equal(clean.name, 'Test User');
+  assert.equal(clean.skills, 'React, SQL');
+  assert.equal('photo' in clean, false);
+  assert.equal('sign' in clean, false);
+  assert.equal('rawPhoto' in clean, false);
+  assert.equal('customBlob' in clean, false);
+});
+
+test('analyzeAtsKeywords never returns dummy 100% without JD and computes real matched/missing keywords', () => {
+  const cv = {
+    name: 'Rohan Sharma',
+    title: 'Software Engineer',
+    email: 'rohan@example.com',
+    phone: '9876543210',
+    sum: 'Full-stack engineer with 4 years of experience building scalable React and Node.js applications.',
+    skills: 'React, Node.js, JavaScript, SQL',
+    exp: 'Software Engineer – TechCorp (2021–2025)',
+    edu: 'B.Tech CS – DTU (2021)',
+    lang: 'English, Hindi'
+  };
+
+  const noJd = utils.analyzeAtsKeywords(cv, '');
+  assert.equal(noJd.hasJd, false);
+  assert.equal(noJd.structuralScore, 100);
+  assert.ok(noJd.score < 100, 'Score without JD should not be a dummy 100%');
+
+  const withJd = utils.analyzeAtsKeywords(cv, 'Seeking Software Engineer skilled in React, Node.js, Docker, Kubernetes, AWS, and PostgreSQL.');
+  assert.equal(withJd.hasJd, true);
+  assert.equal(withJd.matched.includes('React'), true);
+  assert.equal(withJd.matched.includes('Node.js'), true);
+  assert.equal(withJd.missing.includes('Docker'), true);
+  assert.equal(withJd.missing.includes('Kubernetes'), true);
+  assert.equal(withJd.missing.includes('AWS'), true);
+  assert.equal(withJd.missing.includes('PostgreSQL'), true);
+  assert.ok(withJd.score < 85 && withJd.score > 0);
+});
+
+test('resolveRouteView maps known routes and returns notfound for unknown paths or hashes', () => {
+  assert.equal(utils.resolveRouteView('/', ''), 'home');
+  assert.equal(utils.resolveRouteView('/index.html', ''), 'home');
+  assert.equal(utils.resolveRouteView('/', '#templates'), 'tpl');
+  assert.equal(utils.resolveRouteView('/', '#settings'), 'settings');
+  assert.equal(utils.resolveRouteView('/', '#hub'), 'hub');
+  assert.equal(utils.resolveRouteView('/does-not-exist', ''), 'notfound');
+  assert.equal(utils.resolveRouteView('/', '#unknown-page'), 'notfound');
+});
+
+test('trackEvent safely no-ops without gtag and forwards events when gtag exists', () => {
+  const original = globalThis.gtag;
+  delete globalThis.gtag;
+  assert.equal(utils.trackEvent('pdf_download', { tpl: 'classic' }), false);
+
+  const calls = [];
+  globalThis.gtag = (type, name, params) => calls.push({ type, name, params });
+  assert.equal(utils.trackEvent('pdf_download', { tpl: 'classic' }), true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].type, 'event');
+  assert.equal(calls[0].name, 'pdf_download');
+  assert.equal(calls[0].params.tpl, 'classic');
+
+  if (original === undefined) delete globalThis.gtag;
+  else globalThis.gtag = original;
 });
 

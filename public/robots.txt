@@ -1,0 +1,6 @@
+# robots.txt for JobReady CV by RR Tech Labs
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://jobready-resume-cv-maker.web.app/sitemap.xml

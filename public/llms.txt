@@ -1,0 +1,28 @@
+# JobReady CV (by RR Tech Labs)
+
+> Free, 100% offline-first, ATS-friendly Resume & CV Maker with zero watermark, zero login, and on-device privacy.
+
+## Overview
+- **Product Name**: JobReady CV
+- **Developer / Publisher**: RR Tech Labs
+- **Founder & Product Builder**: Royal Rajawat (Lucknow, India)
+- **Live URL**: https://jobready-resume-cv-maker.web.app/
+- **Category**: BusinessApplication (Productivity / Career Tools)
+- **Pricing**: Free (₹0 / $0)
+- **Languages**: English (`EN`) and Hindi (`हिंदी`)
+- **Support Contact**: royalrajawat247@gmail.com
+
+## Key Features
+- 15 Studio-Grade Templates (5 Free executive templates + 10 Premium unlocked via 30s sponsor view)
+- Watermark-free A4 PDF Resume Export with High HD, Balanced, and Portal Ready (<500 KB) presets
+- Offline Paste Resume / LinkedIn Text Parser (deterministic local extraction of Name, Email, Phone, Skills, Experience, Education)
+- Real Job Description Keyword-Match ATS Score Checker (compares resume text against pasted JD keywords; never returns a dummy 100%)
+- Compact QR Code Sharing (strips embedded Base64 photos and optionally compresses with native browser gzip CompressionStream)
+- Matching Cover Letter Generator & Top Interview Q&A Guide (English & Hindi)
+- Optional 4-Digit PIN Vault Lock, JSON Backup & Restore, and Pure AMOLED Black / Dark Neon Purple theme modes
+- 100% on-device storage: resumes, photos, and signatures never leave the user's device
+
+## Privacy & Legal
+- **Zero Server Uploads**: All resume creation, parsing, and PDF generation run locally in the browser.
+- **No Account / No Login**: Works offline as an installable Progressive Web App (PWA).
+- **Disclaimer**: ATS score indicators provide formatting and keyword guidance only and do not guarantee shortlisting or job offers.

@@ -7,42 +7,41 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function() {
   const THEME_SCENES = [
     {
-      id: 'amoled-universe',
+      id: 'amoled-brahmand',
       amoled: true,
-      scene: 'universe',
+      scene: 'brahmand',
       metaTheme: '#000000',
-      labelEn: 'AMOLED Dark • Cosmic Galaxy',
-      labelHi: 'AMOLED डार्क • कॉस्मिक गैलेक्सी'
+      labelEn: 'Rotating Brahmand (Cosmic 3D)',
+      labelHi: 'रोटेटिंग ब्रह्मांड (कॉस्मिक 3D)'
     },
     {
       id: 'amoled-leaves',
       amoled: true,
       scene: 'leaves',
       metaTheme: '#000000',
-      labelEn: 'AMOLED Dark • Emerald & Gold Leaves',
-      labelHi: 'AMOLED डार्क • एमरल्ड व गोल्ड लीव्स'
+      labelEn: 'Emerald & Gold 3D Falling Leaves',
+      labelHi: 'एमराल्ड और गोल्ड 3D गिरते पत्ते'
     },
     {
       id: 'amoled-prism',
       amoled: true,
       scene: 'prism',
       metaTheme: '#000000',
-      labelEn: 'AMOLED Dark • Cyber Grid 3D',
-      labelHi: 'AMOLED डार्क • साइबर ग्रिड 3D'
-    },
-    {
-      id: 'light-leaves',
-      amoled: false,
-      scene: 'leaves',
-      metaTheme: '#2563eb',
-      labelEn: 'Crisp Light • Emerald & Gold Leaves',
-      labelHi: 'लाइट थीम • एमरल्ड व गोल्ड लीव्स'
+      labelEn: 'Cyber Grid 3D',
+      labelHi: 'साइबर ग्रिड 3D'
     }
   ];
 
   function nextThemeSceneIndex(curIdx) {
     const n = Number.isFinite(curIdx) ? Math.trunc(curIdx) : 0;
     return ((n % THEME_SCENES.length) + THEME_SCENES.length + 1) % THEME_SCENES.length;
+  }
+
+  function clampGlowIntensity(val) {
+    if (val === '' || val === null || val === undefined) return 160;
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 160;
+    return Math.round(Math.min(200, Math.max(0, n)));
   }
 
   function clamp(val, min, max) {
@@ -355,8 +354,21 @@
   }
 
   function parseLinkedInText(rawText, slug) {
-    const empty = { name: '', title: '', addr: '', sum: '', exp: '', edu: '', skills: '', lang: '' };
+    const empty = { name: '', title: '', email: '', phone: '', addr: '', sum: '', exp: '', edu: '', skills: '', lang: '' };
     if (typeof rawText !== 'string' || !rawText.trim()) return empty;
+
+    const emailMatch = rawText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const phoneMatch = rawText.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}/g);
+    let extractedPhone = '';
+    if (phoneMatch) {
+      for (let i = 0; i < phoneMatch.length; i++) {
+        const digits = phoneMatch[i].replace(/\D/g, '');
+        if (digits.length >= 10 && digits.length <= 13) {
+          extractedPhone = phoneMatch[i].trim();
+          break;
+        }
+      }
+    }
 
     const noiseRe = /^(connect|message|follow|more|show all.*|see all.*|\d+\+?\s*(connections|followers)|contact info|open to work|highlights|activity)$/i;
     const lines = rawText
@@ -369,30 +381,69 @@
     const secAliases = {
       about: 'sum',
       summary: 'sum',
+      'professional summary': 'sum',
+      profile: 'sum',
+      objective: 'sum',
       experience: 'exp',
+      'work experience': 'exp',
+      employment: 'exp',
       education: 'edu',
+      academics: 'edu',
       skills: 'skills',
       'top skills': 'skills',
+      'technical skills': 'skills',
+      'key skills': 'skills',
       languages: 'lang'
     };
 
     const buckets = { header: [], sum: [], exp: [], edu: [], skills: [], lang: [] };
     let cur = 'header';
     for (let i = 0; i < lines.length; i++) {
-      const low = lines[i].toLowerCase().replace(/[:]+$/, '').trim();
+      const line = lines[i];
+      const low = line.toLowerCase().replace(/[:]+$/, '').trim();
       if (secAliases[low]) {
         cur = secAliases[low];
         continue;
       }
-      buckets[cur].push(lines[i]);
+      // Handle inline labeled lines like "Email: foo@bar.com" or "Skills: React, Node"
+      const inlineMatch = line.match(/^(name|full name|title|role|job title|email|phone|mobile|location|address|city|summary|about|skills|languages)\s*:\s*(.+)$/i);
+      if (inlineMatch) {
+        const key = inlineMatch[1].toLowerCase();
+        const val = inlineMatch[2].trim();
+        if (key === 'name' || key === 'full name') buckets.header.unshift(val);
+        else if (key === 'title' || key === 'role' || key === 'job title') buckets.header.push(val);
+        else if (key === 'location' || key === 'address' || key === 'city') buckets.addrHint = val;
+        else if (key === 'summary' || key === 'about') buckets.sum.push(val);
+        else if (key === 'skills') buckets.skills.push(val);
+        else if (key === 'languages') buckets.lang.push(val);
+        continue;
+      }
+      buckets[cur].push(line);
     }
 
     const out = Object.assign({}, empty);
-    if (buckets.header.length) {
-      out.name = buckets.header[0];
-      if (buckets.header.length >= 2) out.title = buckets.header[1];
-      if (buckets.header.length >= 3) out.addr = buckets.header[2];
+    if (emailMatch) out.email = emailMatch[0].trim();
+    if (extractedPhone) out.phone = extractedPhone;
+
+    const cleanHeader = buckets.header
+      .map(function(l) {
+        return l
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '')
+          .replace(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}/g, function(m) {
+            const d = m.replace(/\D/g, '');
+            return (d.length >= 10 && d.length <= 13) ? '' : m;
+          })
+          .replace(/^[\s|•·,–-]+|[\s|•·,–-]+$/g, '')
+          .trim();
+      })
+      .filter(Boolean);
+
+    if (cleanHeader.length) {
+      out.name = cleanHeader[0];
+      if (cleanHeader.length >= 2) out.title = cleanHeader[1];
+      if (cleanHeader.length >= 3) out.addr = cleanHeader[2];
     }
+    if (buckets.addrHint && !out.addr) out.addr = buckets.addrHint;
     if (!out.name && slug) out.name = formatSlugToName(slug);
     if (buckets.sum.length) out.sum = buckets.sum.join(' ');
     if (buckets.exp.length) out.exp = buckets.exp.join('\n');
@@ -524,9 +575,183 @@
     };
   }
 
+  function stripMediaFromCv(cv) {
+    const src = (cv && typeof cv === 'object') ? cv : {};
+    const out = {};
+    Object.keys(src).forEach(function(key) {
+      if (key === 'photo' || key === 'sign' || key === 'rawPhoto') return;
+      const val = src[key];
+      if (typeof val === 'string' && /^\s*data:(image|audio|video)\//i.test(val)) return;
+      out[key] = val;
+    });
+    return out;
+  }
+
+  const ATS_STOP_WORDS = new Set([
+    'the', 'and', 'for', 'with', 'you', 'your', 'our', 'are', 'will', 'this', 'that', 'from',
+    'have', 'has', 'was', 'not', 'but', 'all', 'can', 'job', 'work', 'team', 'role', 'years',
+    'year', 'good', 'must', 'should', 'using', 'use', 'new', 'able', 'who', 'what', 'when',
+    'where', 'why', 'how', 'into', 'about', 'more', 'also', 'their', 'they', 'them', 'been',
+    'being', 'over', 'other', 'such', 'than', 'then', 'well', 'very', 'just', 'like', 'make',
+    'high', 'strong', 'stronger', 'experience', 'experienced', 'looking', 'seeking', 'join',
+    'requirements', 'required', 'preferred', 'responsibilities', 'description', 'candidate',
+    'ability', 'skills', 'skill', 'knowledge', 'understanding', 'working', 'hands', 'plus',
+    'etc', 'including', 'across', 'within', 'both', 'help', 'build', 'develop', 'need', 'needs',
+    'company', 'business', 'position', 'apply', 'full', 'time', 'part', 'remote', 'hybrid',
+    'days', 'week', 'month', 'great', 'best', 'ideal', 'minimum', 'maximum', 'degree'
+  ]);
+
+  function analyzeAtsKeywords(cv, jdText) {
+    const src = (cv && typeof cv === 'object') ? cv : {};
+    const skillsArr = String(src.skills || '').split(/[,·•|\n]+/).map(function(s) { return s.trim(); }).filter(Boolean);
+    const expLines = String(src.exp || '').split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+    const eduLines = String(src.edu || '').split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+
+    const structuralChecks = [
+      { id: 'contact', pts: 20, ok: Boolean(String(src.name || '').trim() && String(src.email || '').trim() && String(src.phone || '').trim()) },
+      { id: 'summary', pts: 20, ok: Boolean(String(src.title || '').trim() && String(src.sum || '').trim().length >= 40) },
+      { id: 'skills', pts: 20, ok: skillsArr.length >= 4 },
+      { id: 'experience', pts: 25, ok: expLines.length >= 1 && expLines.some(function(l) { return l.includes('–') || l.includes('-') || /\d{4}/.test(l); }) },
+      { id: 'education', pts: 15, ok: eduLines.length >= 1 && Boolean(String(src.lang || '').trim()) }
+    ];
+    const structuralScore = structuralChecks.reduce(function(sum, c) { return sum + (c.ok ? c.pts : 0); }, 0);
+
+    const cleanJd = typeof jdText === 'string' ? jdText.trim() : '';
+    if (!cleanJd) {
+      // Never return a blind dummy 100% without JD keyword verification
+      const capped = Math.min(85, Math.round(structuralScore * 0.85));
+      return {
+        hasJd: false,
+        structuralScore: structuralScore,
+        keywordScore: 0,
+        score: capped,
+        matched: [],
+        missing: [],
+        total: 0,
+        structuralChecks: structuralChecks
+      };
+    }
+
+    const resumeText = [
+      src.name, src.title, src.sum, src.skills, src.exp, src.edu, src.lang
+    ].filter(Boolean).join(' ').toLowerCase();
+
+    const matchedSet = new Set();
+    const missingSet = new Set();
+
+    // 1. Check canonical skill patterns first (handles C++, Node.js, CI/CD, React, etc.)
+    DEFAULT_SKILL_PATTERNS.forEach(function(skill) {
+      const escaped = skill.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
+      const re = new RegExp('(^|[^a-zA-Z0-9_])' + escaped + '(?=[^a-zA-Z0-9_]|$)', 'i');
+      if (re.test(cleanJd)) {
+        if (re.test(resumeText)) matchedSet.add(skill);
+        else missingSet.add(skill);
+      }
+    });
+
+    // 2. Extract frequent non-stopword JD keywords (3+ chars)
+    const tokens = cleanJd.match(/[a-zA-Z][a-zA-Z0-9+#.-]{2,}/g) || [];
+    const freq = {};
+    const displayMap = {};
+    tokens.forEach(function(tok) {
+      const cleaned = tok.replace(/^[.-]+|[.,;:!?-]+$/g, '');
+      const low = cleaned.toLowerCase();
+      if (low.length < 3 || ATS_STOP_WORDS.has(low)) return;
+      freq[low] = (freq[low] || 0) + 1;
+      if (!displayMap[low]) displayMap[low] = cleaned;
+    });
+
+    const alreadyLower = new Set();
+    matchedSet.forEach(function(s) { alreadyLower.add(s.toLowerCase()); });
+    missingSet.forEach(function(s) { alreadyLower.add(s.toLowerCase()); });
+
+    const topTokens = Object.keys(freq)
+      .sort(function(a, b) { return freq[b] - freq[a] || a.localeCompare(b); })
+      .slice(0, 20);
+
+    topTokens.forEach(function(low) {
+      if (alreadyLower.has(low)) return;
+      // Skip if already covered as a token inside a canonical skill
+      let covered = false;
+      alreadyLower.forEach(function(existing) {
+        if (existing.includes(low) || low.includes(existing)) covered = true;
+      });
+      if (covered) return;
+      const escaped = low.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
+      const re = new RegExp('(^|[^a-zA-Z0-9_])' + escaped + '(?=[^a-zA-Z0-9_]|$)', 'i');
+      if (re.test(resumeText)) matchedSet.add(displayMap[low]);
+      else missingSet.add(displayMap[low]);
+    });
+
+    const matched = Array.from(matchedSet);
+    const missing = Array.from(missingSet);
+    const total = matched.length + missing.length;
+    const keywordScore = total > 0 ? Math.round((matched.length / total) * 100) : 0;
+    const score = total > 0 ? Math.round(structuralScore * 0.4 + keywordScore * 0.6) : Math.min(85, Math.round(structuralScore * 0.85));
+
+    return {
+      hasJd: total > 0,
+      structuralScore: structuralScore,
+      keywordScore: keywordScore,
+      score: score,
+      matched: matched,
+      missing: missing,
+      total: total,
+      structuralChecks: structuralChecks
+    };
+  }
+
+  const KNOWN_ROUTES = {
+    '': 'home',
+    '/': 'home',
+    '/index.html': 'home',
+    'home': 'home',
+    'tpl': 'tpl',
+    'templates': 'tpl',
+    'files': 'files',
+    'hub': 'hub',
+    'settings': 'settings',
+    'form': 'form'
+  };
+
+  function resolveRouteView(pathname, hash) {
+    const cleanHash = String(hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+    if (cleanHash) {
+      if (Object.prototype.hasOwnProperty.call(KNOWN_ROUTES, cleanHash)) {
+        return KNOWN_ROUTES[cleanHash];
+      }
+      return 'notfound';
+    }
+    const cleanPath = String(pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+    if (Object.prototype.hasOwnProperty.call(KNOWN_ROUTES, cleanPath)) {
+      return KNOWN_ROUTES[cleanPath];
+    }
+    const stripped = cleanPath.replace(/^\/+/, '');
+    if (Object.prototype.hasOwnProperty.call(KNOWN_ROUTES, stripped)) {
+      return KNOWN_ROUTES[stripped];
+    }
+    return 'notfound';
+  }
+
+  function trackEvent(name, params) {
+    const eventName = String(name || '').trim();
+    if (!eventName) return false;
+    try {
+      const g = (typeof globalThis !== 'undefined' && typeof globalThis.gtag === 'function')
+        ? globalThis.gtag
+        : null;
+      if (g) {
+        g('event', eventName, params && typeof params === 'object' ? params : {});
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   return {
     THEME_SCENES,
     nextThemeSceneIndex,
+    clampGlowIntensity,
     clamp,
     normalizeHexColor,
     resolveTemplateAccent,
@@ -539,6 +764,10 @@
     parseLinkedInText,
     getCharCountStatus,
     extractJdSkills,
+    stripMediaFromCv,
+    analyzeAtsKeywords,
+    resolveRouteView,
+    trackEvent,
     DEFAULT_SKILL_PATTERNS
   };
 }));

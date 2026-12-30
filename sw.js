@@ -1,11 +1,16 @@
-const CACHE = "jr-v10-20261217";
+const CACHE = "jr-v15-20261230";
 const FILES = [
   "/",
   "/index.html",
   "/samples.js",
   "/jobready-utils.js",
+  "/photo3d-icon.js",
   "/manifest.json",
-  "/favicon.ico"
+  "/favicon.ico",
+  "/icons/icon-192x192.png",
+  "/icons/icon-512x512.png",
+  "/icons/apple-touch-icon.png",
+  "/icons/splash-emblem.png"
 ];
 
 self.addEventListener("install", e => {

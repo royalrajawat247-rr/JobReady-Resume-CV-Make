@@ -1,26 +1,32 @@
 {
   "id": "/",
-  "name": "JobReady: Resume & CV Maker",
-  "short_name": "JobReady",
-  "description": "100% Offline-First Resume & CV Maker with HD PDF Export, Pro Templates, Local Vault & Instant Backup",
+  "name": "JobReady CV – Resume & CV Maker",
+  "short_name": "JobReady CV",
+  "description": "100% Offline-First ATS Resume & CV Maker with HD PDF Export, 15 Studio Templates, Cover Letter Maker & Local Vault",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1d4ed8",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "orientation": "portrait",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

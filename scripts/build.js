@@ -10,7 +10,10 @@ const icon512 = path.join(root, 'public', 'icons', 'icon-512x512.png');
 if (!fs.existsSync(icon192) || !fs.existsSync(icon512)) {
   execFileSync(process.execPath, [path.join(__dirname, 'generate-icons.js')], { stdio: 'inherit' });
 }
-execFileSync(process.execPath, [path.join(__dirname, 'generate-all-3d-icons.js')], { stdio: 'inherit' });
+const firstTile = path.join(root, 'public', 'icons', 'create-resume.png');
+if (!fs.existsSync(firstTile)) {
+  execFileSync(process.execPath, [path.join(__dirname, 'generate-all-3d-icons.js')], { stdio: 'inherit' });
+}
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });

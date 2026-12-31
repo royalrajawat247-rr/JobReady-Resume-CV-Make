@@ -1,4 +1,4 @@
-const CACHE = "jr-v15-20261230";
+const CACHE = "jr-v17-20261231";
 const FILES = [
   "/",
   "/index.html",
@@ -9,6 +9,8 @@ const FILES = [
   "/favicon.ico",
   "/icons/icon-192x192.png",
   "/icons/icon-512x512.png",
+  "/icons/icon-maskable-192x192.png",
+  "/icons/icon-maskable-512x512.png",
   "/icons/apple-touch-icon.png",
   "/icons/splash-emblem.png"
 ];
@@ -32,7 +34,14 @@ self.addEventListener("activate", e => {
 // Network-first strategy for navigation / same-origin static assets
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("adsterra") || url.hostname.includes("adsterra")) {
+  if (
+    e.request.method !== "GET" ||
+    url.origin !== location.origin ||
+    url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/.well-known/") ||
+    url.pathname.includes("adsterra") ||
+    url.hostname.includes("adsterra")
+  ) {
     return;
   }
   e.respondWith(
@@ -44,6 +53,12 @@ self.addEventListener("fetch", e => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then(r => r || caches.match("/index.html")))
+      .catch(() =>
+        caches.match(e.request).then(r => {
+          if (r) return r;
+          if (e.request.mode === "navigate") return caches.match("/index.html");
+          return undefined;
+        })
+      )
   );
 });

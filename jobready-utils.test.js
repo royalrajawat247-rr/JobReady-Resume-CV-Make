@@ -13,11 +13,11 @@ test('THEME_SCENES cycles sequentially across all 3 Pure AMOLED 3D scenes', () =
   });
 });
 
-test('clampGlowIntensity clamps 0..200 and defaults to 160', () => {
-  assert.equal(utils.clampGlowIntensity(undefined), 160);
-  assert.equal(utils.clampGlowIntensity(null), 160);
-  assert.equal(utils.clampGlowIntensity(''), 160);
-  assert.equal(utils.clampGlowIntensity('abc'), 160);
+test('clampGlowIntensity clamps 0..200 and defaults to 100', () => {
+  assert.equal(utils.clampGlowIntensity(undefined), 100);
+  assert.equal(utils.clampGlowIntensity(null), 100);
+  assert.equal(utils.clampGlowIntensity(''), 100);
+  assert.equal(utils.clampGlowIntensity('abc'), 100);
   assert.equal(utils.clampGlowIntensity(-20), 0);
   assert.equal(utils.clampGlowIntensity(260), 200);
   assert.equal(utils.clampGlowIntensity(160.4), 160);

@@ -38,9 +38,9 @@
   }
 
   function clampGlowIntensity(val) {
-    if (val === '' || val === null || val === undefined) return 160;
+    if (val === '' || val === null || val === undefined) return 100;
     const n = Number(val);
-    if (!Number.isFinite(n)) return 160;
+    if (!Number.isFinite(n)) return 100;
     return Math.round(Math.min(200, Math.max(0, n)));
   }
 

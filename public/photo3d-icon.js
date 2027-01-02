@@ -2,7 +2,7 @@
   'use strict';
 
   var VERSION = '15';
-  var currentGlowPct = 160;
+  var currentGlowPct = 100;
 
   var ICON_KEYS = {
     'rr-brand-badge': '/icons/rr-brand-badge.png?v=' + VERSION,
@@ -87,7 +87,7 @@
 
   function setGlowIntensity(pct) {
     var n = Number(pct);
-    currentGlowPct = isFinite(n) ? Math.max(0, Math.min(200, Math.round(n))) : 160;
+    currentGlowPct = isFinite(n) ? Math.max(0, Math.min(200, Math.round(n))) : 100;
     if (typeof document !== 'undefined' && document.documentElement) {
       document.documentElement.style.setProperty('--p3d-glow-ratio', (currentGlowPct / 100).toFixed(2));
     }

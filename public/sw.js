@@ -1,4 +1,4 @@
-const CACHE = "jr-v17-20261231";
+const CACHE = "jr-v18-20270102";
 const FILES = [
   "/",
   "/index.html",
@@ -40,7 +40,9 @@ self.addEventListener("fetch", e => {
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/.well-known/") ||
     url.pathname.includes("adsterra") ||
-    url.hostname.includes("adsterra")
+    url.hostname.includes("adsterra") ||
+    url.hostname === "bauval.org" ||
+    url.hostname.endsWith(".bauval.org")
   ) {
     return;
   }

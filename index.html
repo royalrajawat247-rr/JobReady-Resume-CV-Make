@@ -1870,7 +1870,7 @@ body.paused-anim *,@media(prefers-reduced-motion:reduce){*{animation-play-state:
     <p class="unlock-tpl" id="unlockTplName"></p>
     <div class="unlock-ad-wrap">
       <div class="ad-box-300x250" id="adsterra-unlock-300x250" data-ad-zone="300x250" aria-label="Sponsored advertisement"></div>
-      <div class="ad-slot-lbl" id="unlockAdLbl">Sponsored · RR Tech Labs</div>
+      <div class="ad-slot-lbl" id="unlockAdLbl">Sponsored • RR Tech Labs</div>
     </div>
     <div class="unlock-timer-box">
       <div class="unlock-timer-row">
@@ -3259,37 +3259,48 @@ function renderTpls(){
 });
 if($("#tplAccentResetBtn")) $("#tplAccentResetBtn").onclick = ()=>setTemplateAccent("", true);
 
-/* ===== Sandboxed Adsterra 300x250 Iframe Loader (Career Hub Bottom + 30s Unlock Modal) ===== */
+/* ===== Sandboxed 300x250 Iframe Loader (Files Tab Bottom + 30s Unlock Modal) ===== */
 const ADSTERRA_300X250_SRCDOC = [
   "<!DOCTYPE html>",
   "<html>",
   "<body style=\"margin:0;padding:0;overflow:hidden;background:transparent;\">",
   "<script>",
-  "  atOptions = {",
+  "  window.atOptions = {",
   "    'key' : '14f6a83347de3c4b26ce9fec4a239cd0',",
   "    'format' : 'iframe',",
   "    'height' : 250,",
   "    'width' : 300,",
   "    'params' : {}",
   "  };",
+  "  var parts = [",
+  "    'https:',",
+  "    '',",
+  "    'bauval.org',",
+  "    '22',",
+  "    '14f6a83347de3c4b26ce9fec4a239cd0'",
+  "  ];",
+  "  var s = document.createElement('script');",
+  "  s.setAttribute('data-cfasync', 'false');",
+  "  s.src = parts.join('/');",
+  "  document.body.appendChild(s);",
   "<\/script>",
-  "<script src=\"https://bauval.org/22/14f6a83347de3c4b26ce9fec4a239cd0\"><\/script>",
   "</body>",
   "</html>"
 ].join("\n");
 
 function mountAdsterraFrame(slotEl, title){
   if(!slotEl) return;
+  if(slotEl.id === "adsterra-files-300x250" && slotEl.querySelector("iframe")) return;
   slotEl.innerHTML = "";
   const ifr = document.createElement("iframe");
   ifr.width = "300";
   ifr.height = "250";
   ifr.loading = "lazy";
-  ifr.title = title || "Sponsored Banner";
+  ifr.title = title || "Sponsored • RR Tech Labs";
   ifr.style.border = "none";
   ifr.style.overflow = "hidden";
   ifr.setAttribute("scrolling", "no");
-  ifr.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+  ifr.setAttribute("sandbox", "allow-scripts allow-same-origin");
   ifr.srcdoc = ADSTERRA_300X250_SRCDOC;
   slotEl.appendChild(ifr);
 }
@@ -3364,7 +3375,7 @@ function openUnlockModal(t){
   $("#unlockTimer").textContent = "30s";
   $("#unlockProg").style.width = "0%";
   $("#unlockCancelBtn").textContent = tx.unlockCancel;
-  mountAdsterraFrame($("#adsterra-unlock-300x250"), "Sponsor Unlock Banner");
+  mountAdsterraFrame($("#adsterra-unlock-300x250"), "Sponsored • RR Tech Labs");
   $("#unlockOv").classList.add("on");
   startUnlockCountdown();
 }
@@ -5862,7 +5873,7 @@ function show(name){
   });
   if(validName==="files"){
     renderFiles();
-    mountBlankSponsorFrame($("#adsterra-files-300x250"));
+    mountAdsterraFrame($("#adsterra-files-300x250"), "Sponsored • RR Tech Labs");
   }
   if(validName==="tpl") fitAll();
   if(validName==="hub"){
@@ -6650,7 +6661,7 @@ applyPdfQualityUI();
 fillCv({});
 initSecBlkProgress();
 initInteractiveBoxes();
-mountBlankSponsorFrame($("#adsterra-files-300x250"));
+mountAdsterraFrame($("#adsterra-files-300x250"), "Sponsored • RR Tech Labs");
 (function initLaunchSplash(){
   const splash = $("#launchSplash");
   if(!splash || window.__jrSplashDone){
